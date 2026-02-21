@@ -1,7 +1,32 @@
-/* src/assets/index.css */
 @import "tailwindcss";
 
 :root {
-  --color-primary: #7c3aed; /* violeta */
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --brand-500: #7c3aed;
+  --brand-600: #6d28d9;
+  --success-500: #059669;
+  --danger-500: #e11d48;
   --radius-card: 1rem;
+  --shadow-soft: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.dashboard-shell {
+  @apply min-h-screen bg-slate-50;
+}
+
+.dashboard-title {
+  @apply text-2xl font-semibold tracking-tight text-slate-900;
+}
+
+.dashboard-subtitle {
+  @apply text-sm text-slate-500;
 }

@@ -1,32 +1,29 @@
 <template>
-  <section class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-    <RouterLink to="/alumnos" class="rounded bg-white p-5 shadow hover:shadow-md transition">
-      <h3 class="text-sm text-gray-500">Alumnos</h3>
-      <p class="mt-2 text-2xl font-semibold">Gestionar</p>
-    </RouterLink>
-    <RouterLink to="/profesores" class="rounded bg-white p-5 shadow hover:shadow-md transition">
-      <h3 class="text-sm text-gray-500">Profesores</h3>
-      <p class="mt-2 text-2xl font-semibold">Gestionar</p>
-    </RouterLink>
-    <RouterLink to="/materias" class="rounded bg-white p-5 shadow hover:shadow-md transition">
-      <h3 class="text-sm text-gray-500">Materias</h3>
-      <p class="mt-2 text-2xl font-semibold">Gestionar</p>
-    </RouterLink>
-    <RouterLink to="/carreras" class="rounded bg-white p-5 shadow hover:shadow-md transition">
-      <h3 class="text-sm text-gray-500">Carreras</h3>
-      <p class="mt-2 text-2xl font-semibold">Gestionar</p>
+  <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <RouterLink v-for="item in quickLinks" :key="item.to" :to="item.to">
+      <BaseCard :elevated="true" class="h-full transition hover:-translate-y-0.5 hover:shadow-md">
+        <p class="text-sm text-slate-500">{{ item.label }}</p>
+        <p class="mt-2 text-2xl font-semibold text-slate-900">Gestionar</p>
+      </BaseCard>
     </RouterLink>
   </section>
 
-  <section class="mt-8 rounded bg-white p-6 shadow">
-    <h2 class="text-xl font-semibold">Bienvenido 👋 {{ usuario }} </h2>
-    <p class="text-gray-600 mt-2">Seleccioná una opción del menú o desde las tarjetas.</p>
-  </section>
+  <BaseCard :elevated="true" class="mt-6">
+    <h2 class="text-xl font-semibold text-slate-900">Bienvenido 👋 {{ auth.userName }}</h2>
+    <p class="mt-2 text-slate-600">Seleccioná una opción del menú lateral o desde estas tarjetas.</p>
+  </BaseCard>
 </template>
 
 <script setup lang="ts">
+import BaseCard from '@/components/ui/BaseCard.vue'
 import { useAuthStore } from '@/stores/auth'
-const USUARIO= ''
+
 const auth = useAuthStore()
-const usuario = localStorage.getItem(USUARIO) 
+
+const quickLinks = [
+  { to: '/alumnos', label: 'Alumnos' },
+  { to: '/profesores', label: 'Docentes' },
+  { to: '/materias', label: 'Materias' },
+  { to: '/carreras', label: 'Carreras' },
+]
 </script>

@@ -1,40 +1,40 @@
 import { defineStore } from 'pinia'
-import { me, login as apiLogin, logout as apiLogout } from '@/services/api'
+import { login as apiLogin, logout as apiLogout } from '@/services/api'
 
 const TOKEN_KEY = 'token'
-const USUARIO = ''
+const USER_KEY = 'usuario'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
     token: localStorage.getItem(TOKEN_KEY) || '',
-    user: localStorage.getItem(USUARIO) || '',
+    user: localStorage.getItem(USER_KEY) || '',
   }),
   getters: {
-    isAuthenticated: (s) => !!s.token
+    isAuthenticated: (s) => Boolean(s.token),
+    userName: (s) => s.user || 'Administrador',
   },
   actions: {
     async login(email: string, password: string) {
-      const { token, user } = await apiLogin(email, password);
-      console.log('Token', token);
-      console.log('Usuario', user);
+      const { token, user } = await apiLogin(email, password)
       this.token = token
+      this.user = user?.name || ''
       localStorage.setItem(TOKEN_KEY, token)
-      //this.user = await me(token)
-      localStorage.setItem(USUARIO, user.name)
+      localStorage.setItem(USER_KEY, this.user)
     },
     async restore() {
-      if (!this.token) return
-      try {
-        // this.user = await me(this.token)
-      } catch {
-        this.logout()
-      }
+      this.token = localStorage.getItem(TOKEN_KEY) || ''
+      this.user = localStorage.getItem(USER_KEY) || ''
     },
     async logout() {
-      try { await apiLogout(this.token) } catch {}
+      try {
+        await apiLogout(this.token)
+      } catch {
+        // noop
+      }
       this.token = ''
       this.user = ''
       localStorage.removeItem(TOKEN_KEY)
-    }
-  }
+      localStorage.removeItem(USER_KEY)
+    },
+  },
 })
