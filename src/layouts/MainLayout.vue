@@ -1,62 +1,39 @@
 <template>
-  <div class="min-h-screen flex bg-gray-50">
-    <!-- Sidebar -->
-    <aside class="w-64 bg-white border-r hidden md:block">
-      <div class="px-4 py-4 border-b">
-        <h1 class="text-lg font-semibold"><span class="text-violet-600">Vue</span> Panel</h1>
+  <div class="dashboard-shell flex">
+    <aside class="hidden w-72 border-r border-slate-200 bg-white/90 backdrop-blur md:flex md:flex-col">
+      <div class="border-b border-slate-200 px-6 py-5">
+        <p class="text-xs uppercase tracking-[0.2em] text-violet-500">Intranet Escolar</p>
+        <h1 class="mt-1 text-lg font-semibold text-slate-900">Admin SaaS</h1>
       </div>
-      <nav class="p-3 space-y-1">
-        <RouterLink to="/" class="block px-3 py-2 rounded hover:bg-gray-100" :class="isActive('/')">
-          🏠 Inicio
-        </RouterLink>
-        <RouterLink to="/alumnos" class="block px-3 py-2 rounded hover:bg-gray-100" :class="isActive('/alumnos')">
-          🎓 Alumnos
-        </RouterLink>
-        <RouterLink to="/profesores" class="block px-3 py-2 rounded hover:bg-gray-100" :class="isActive('/profesores')">
-          👩‍🏫 Profesores
-        </RouterLink>
-        <RouterLink to="/materias" class="block px-3 py-2 rounded hover:bg-gray-100" :class="isActive('/materias')">
-          📚 Materias
-        </RouterLink>
-        <RouterLink to="/carreras" class="block px-3 py-2 rounded hover:bg-gray-100" :class="isActive('/carreras')">
-          🏛️ Carreras
-        </RouterLink>
 
-        <div class="pt-2 mt-2 border-t text-xs uppercase tracking-wide text-gray-400 px-3">
-          Exámenes
-        </div>
-        <RouterLink to="/turnos-examen" class="block px-3 py-2 rounded hover:bg-gray-100" :class="isActive('/turnos-examen')">
-          🗓️ Turnos
-        </RouterLink>
-        <RouterLink to="/mesas-examen" class="block px-3 py-2 rounded hover:bg-gray-100" :class="isActive('/mesas-examen')">
-          🧾 Mesas
-        </RouterLink>
-        <RouterLink to="/notas-examen" class="block px-3 py-2 rounded hover:bg-gray-100" :class="isActive('/notas-examen')">
-          ✅ Notas
-        </RouterLink>
-        <RouterLink to="/actas-examen" class="block px-3 py-2 rounded hover:bg-gray-100" :class="isActive('/actas-examen')">
-          🖨️ Actas
+      <nav class="flex-1 space-y-1 p-4">
+        <RouterLink
+          v-for="item in navItems"
+          :key="item.to"
+          :to="item.to"
+          class="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm transition"
+          :class="route.path === item.to
+            ? 'bg-violet-50 text-violet-700'
+            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'"
+        >
+          <span aria-hidden="true">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
         </RouterLink>
       </nav>
     </aside>
 
-    <!-- Content -->
-    <div class="flex-1 flex flex-col">
-      <header class="bg-white border-b">
-        <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
-          <div class="md:hidden">
-            <!-- si querés: botón para abrir sidebar en mobile -->
-            <span class="text-sm text-gray-500">Menú</span>
+    <div class="flex min-h-screen flex-1 flex-col">
+      <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/85 backdrop-blur">
+        <div class="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Panel administrador</p>
+            <h2 class="text-sm font-semibold text-slate-700">Gestión académica</h2>
           </div>
-          <div class="font-medium">Dashboard</div>
-          <button @click="onLogout"
-                  class="rounded px-4 py-2 text-white bg-violet-600 hover:opacity-90">
-            Salir
-          </button>
+          <BaseButton variant="ghost" @click="onLogout">Salir</BaseButton>
         </div>
       </header>
 
-      <main class="mx-auto max-w-6xl w-full px-4 py-6">
+      <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         <RouterView />
       </main>
     </div>
@@ -66,13 +43,22 @@
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import BaseButton from '@/components/ui/BaseButton.vue'
 
 const route = useRoute()
 const auth = useAuthStore()
 
-function isActive(path: string) {
-  return route.path === path ? 'bg-gray-100 font-medium' : ''
-}
+const navItems = [
+  { to: '/', label: 'Inicio', icon: '🏠' },
+  { to: '/alumnos', label: 'Alumnos', icon: '🎓' },
+  { to: '/profesores', label: 'Docentes', icon: '👩‍🏫' },
+  { to: '/materias', label: 'Materias', icon: '📚' },
+  { to: '/carreras', label: 'Carreras', icon: '🏛️' },
+  { to: '/turnos-examen', label: 'Turnos', icon: '🗓️' },
+  { to: '/mesas-examen', label: 'Mesas', icon: '🧾' },
+  { to: '/notas-examen', label: 'Notas', icon: '✅' },
+  { to: '/actas-examen', label: 'Actas', icon: '🖨️' },
+]
 
 async function onLogout() {
   await auth.logout()
